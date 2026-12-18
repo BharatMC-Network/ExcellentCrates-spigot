@@ -49,6 +49,7 @@ public class CrateListener extends AbstractListener<CratesPlugin> {
         Player player = event.getPlayer();
 
         this.manager.removePreviewCooldown(player);
+        this.adventureFix.remove(player.getUniqueId());
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -69,6 +70,7 @@ public class CrateListener extends AbstractListener<CratesPlugin> {
         if (crate == null) {
             item = null;
             if (block == null) return;
+            if (event.useInteractedBlock() == Event.Result.DENY) return;
 
             crate = this.manager.getCrateByBlock(block);
         }
